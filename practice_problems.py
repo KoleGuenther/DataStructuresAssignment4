@@ -13,9 +13,22 @@ Output: False
 """
 
 def has_duplicates(product_ids):
-    # Your implementation here
-    pass
+    return len(product_ids) != len(set(product_ids))
 
+# Set fits this problem well because it automatically handles duplicates, allowing for O(n) average time complexity. This was my first solution so I will keep it, even though it is not the most efficient.
+# Very simple & readable solution, comparing the list size of the input, with the set size of the input. Could be improved for O(1) space complexity if scanning each element and checking if its in a collected of previous ids like so:
+
+"""
+def has_duplicates(product_ids):
+    seen = set()
+    for pid in product_ids:
+        if pid in seen:
+            return True
+        seen.add(pid)
+    return False
+"""
+
+# This would be more efficient for large lists, but less readable without comments.
 
 """
 Problem 2: Order Manager
@@ -30,17 +43,25 @@ task_queue.add_task("Code review")
 task_queue.remove_oldest_task() → "Email follow-up"
 """
 
+from collections import deque
+
 class TaskQueue:
     def __init__(self):
-        # Your initialization here
-        pass
+        self.deque = deque()
 
+    def is_empty(self):
+        return len(self.deque) == 0
+    
     def add_task(self, task):
-        pass
+        self.deque.append(task)
 
     def remove_oldest_task(self):
-        pass
+        if self.is_empty():
+            return None
+        return self.deque.popleft()
 
+# This is best solved with a queue. Where its easy to add to the back and removed from the front. FIFO structure.
+# This is O(1) for all operations, and very readable. The deque from collectaions was perfect for this and made it very easy to implement, although I could have used my queue from the previous assignment as well.
 
 """
 Problem 3: Unique Value Counter
@@ -57,10 +78,12 @@ tracker.get_unique_count() → 2
 
 class UniqueTracker:
     def __init__(self):
-        pass
+        self.seen = set()
 
     def add(self, value):
-        pass
+        self.seen.add(value)
 
     def get_unique_count(self):
-        pass
+        return len(self.seen)
+    
+# A set is good for this problem similarly to the first problem. As it automatically handles duplicates and allows for an O(1) avergae time complexity. You can also use the other solution from problem 1, but this made more sense to me.
